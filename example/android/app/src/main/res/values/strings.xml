@@ -1,0 +1,3 @@
+<resources>
+    <!-- app_name is provided per product flavor (appA / appB) via resValue in build.gradle. -->
+</resources>

@@ -1,0 +1,27 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <!--
+    Each app defines its OWN signature-level permission (name is scoped by applicationId,
+    so the two apps never collide). A peer app is granted access only because it is signed
+    with the same key and requests this permission via <uses-permission> (see the per-flavor
+    manifests in android/app/src/appA and android/app/src/appB).
+  -->
+  <permission
+    android:name="${applicationId}.permission.SHARED_SESSION"
+    android:protectionLevel="signature" />
+
+  <uses-permission android:name="${applicationId}.permission.SHARED_SESSION" />
+
+  <application>
+    <!--
+      The ContentProvider is the cross-app storage. Its authority is unique per app
+      (<applicationId>.sharedsession) and it is exported but locked behind the
+      signature permission above, so only same-signed sibling apps can read/write it.
+    -->
+    <provider
+      android:name="com.technoidentity.shared.container.SharedSessionProvider"
+      android:authorities="${applicationId}.sharedsession"
+      android:exported="true"
+      android:permission="${applicationId}.permission.SHARED_SESSION" />
+  </application>
+</manifest>

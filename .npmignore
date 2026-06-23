@@ -1,0 +1,20 @@
+# The npm package contents are whitelisted via the "files" field in package.json.
+# This file only excludes things that would otherwise slip into that whitelist.
+
+# Development / example app
+example/
+
+# Android build artifacts
+android/build/
+android/.gradle/
+android/.cxx/
+
+# Tooling config that consumers don't need
+.eslintrc.js
+.prettierrc.js
+tsconfig.json
+tsconfig.build.json
+
+# OS / editor cruft
+.DS_Store
+*.log

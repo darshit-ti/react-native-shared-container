@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <!-- App A reaches App B's shared-session provider, so it must (1) hold B's signature
+       permission and (2) declare B's provider authority for package visibility (Android 11+). -->
+  <uses-permission android:name="com.technoidentity.shared.container.two.permission.SHARED_SESSION" />
+
+  <queries>
+    <provider android:authorities="com.technoidentity.shared.container.two.sharedsession" />
+  </queries>
+</manifest>
